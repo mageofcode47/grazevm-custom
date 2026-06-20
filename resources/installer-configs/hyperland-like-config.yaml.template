@@ -1,0 +1,231 @@
+general:
+  startup_commands: ['shell-exec zebar']
+  shutdown_commands: ['shell-exec taskkill /IM zebar.exe /F']
+  config_reload_commands: []
+  focus_follows_cursor: false
+  toggle_workspace_on_refocus: false
+  cursor_jump:
+    enabled: true
+    trigger: 'monitor_focus'
+  hide_method: 'cloak'
+  show_all_in_taskbar: false
+
+gaps:
+  scale_with_dpi: true
+  inner_gap: '20px'
+  outer_gap:
+    top: '60px'
+    right: '20px'
+    bottom: '20px'
+    left: '20px'
+
+window_effects:
+  focused_window:
+    border:
+      enabled: true
+      color: '#8dbcff'
+    hide_title_bar:
+      enabled: false
+    corner_style:
+      enabled: false
+      style: 'square'
+    transparency:
+      enabled: false
+      opacity: '95%'
+  other_windows:
+    border:
+      enabled: true
+      color: '#a1a1a1'
+    hide_title_bar:
+      enabled: false
+    corner_style:
+      enabled: false
+      style: 'square'
+    transparency:
+      enabled: false
+      opacity: '0%'
+
+window_behavior:
+  initial_state: 'tiling'
+  state_defaults:
+    floating:
+      centered: true
+      shown_on_top: false
+    fullscreen:
+      maximized: false
+      shown_on_top: false
+
+workspaces:
+  - name: '1'
+  - name: '2'
+  - name: '3'
+  - name: '4'
+  - name: '5'
+  - name: '6'
+  - name: '7'
+  - name: '8'
+  - name: '9'
+
+window_rules:
+  - commands: ['ignore']
+    match:
+      - window_process: { equals: 'zebar' }
+      - window_title: { regex: '[Pp]icture.in.[Pp]icture' }
+        window_class: { regex: 'Chrome_WidgetWin_1|MozillaDialogClass' }
+      - window_process: { equals: 'PowerToys' }
+        window_class: { regex: 'HwndWrapper\[PowerToys\.PowerAccent.*?\]' }
+      - window_title: { equals: 'Command Palette' }
+        window_class: { equals: 'WinUIDesktopWin32WindowClass' }
+      - window_process: { equals: 'PowerToys' }
+        window_title: { regex: '.*? - Peek' }
+      - window_process: { equals: 'Lively' }
+        window_class: { regex: 'HwndWrapper' }
+      - window_process: { equals: 'EXCEL' }
+        window_class: { not_regex: 'XLMAIN' }
+      - window_process: { equals: 'WINWORD' }
+        window_class: { not_regex: 'OpusApp' }
+      - window_process: { equals: 'POWERPNT' }
+        window_class: { not_regex: 'PPTFrameClass' }
+      - window_process: { equals: 'CleanShot X' }
+
+binding_modes:
+  - name: 'resize'
+    keybindings:
+      - commands: ['resize --width -2%']
+        bindings: ['h', 'left', 'win+h', 'win+left']
+      - commands: ['resize --width +2%']
+        bindings: ['l', 'right', 'win+l', 'win+right']
+      - commands: ['resize --height +2%']
+        bindings: ['k', 'up', 'win+k', 'win+up']
+      - commands: ['resize --height -2%']
+        bindings: ['j', 'down', 'win+j', 'win+down']
+      - commands: ['wm-disable-binding-mode --name resize']
+        bindings: ['escape', 'enter', 'alt+r', 'win+r']
+
+keybindings:
+  - commands: ['focus --direction left']
+    bindings: ['alt+h', 'alt+left', 'win+h', 'win+left']
+  - commands: ['focus --direction right']
+    bindings: ['alt+l', 'alt+right', 'win+l', 'win+right']
+  - commands: ['focus --direction up']
+    bindings: ['alt+k', 'alt+up', 'win+k', 'win+up']
+  - commands: ['focus --direction down']
+    bindings: ['alt+j', 'alt+down', 'win+j', 'win+down']
+
+  - commands: ['move --direction left']
+    bindings: ['alt+shift+h', 'alt+shift+left', 'win+shift+h', 'win+shift+left']
+  - commands: ['move --direction right']
+    bindings: ['alt+shift+l', 'alt+shift+right', 'win+shift+l', 'win+shift+right']
+  - commands: ['move --direction up']
+    bindings: ['alt+shift+k', 'alt+shift+up', 'win+shift+k', 'win+shift+up']
+  - commands: ['move --direction down']
+    bindings: ['alt+shift+j', 'alt+shift+down', 'win+shift+j', 'win+shift+down']
+
+  - commands: ['resize --width -2%']
+    bindings: ['alt+u', 'win+u']
+  - commands: ['resize --width +2%']
+    bindings: ['alt+p', 'win+p']
+  - commands: ['resize --height +2%']
+    bindings: ['alt+o', 'win+o']
+  - commands: ['resize --height -2%']
+    bindings: ['alt+i', 'win+i']
+
+  - commands: ['wm-enable-binding-mode --name resize']
+    bindings: ['alt+r', 'win+r']
+
+  - commands: ['wm-toggle-pause']
+    bindings: ['alt+shift+p', 'win+shift+p']
+
+  - commands: ['toggle-tiling-direction']
+    bindings: ['alt+v', 'win+v']
+
+  - commands: ['wm-cycle-focus']
+    bindings: ['alt+space', 'win+space']
+
+  - commands: ['toggle-floating --centered']
+    bindings: ['alt+shift+space', 'win+shift+space']
+
+  - commands: ['toggle-tiling']
+    bindings: ['alt+t', 'win+t']
+
+  - commands: ['toggle-fullscreen']
+    bindings: ['alt+f', 'win+f']
+
+  - commands: ['toggle-minimized']
+    bindings: ['alt+m', 'win+m']
+
+  - commands: ['close']
+    bindings: ['alt+shift+q', 'win+shift+q']
+
+  - commands: ['wm-exit']
+    bindings: ['alt+shift+e', 'win+shift+e']
+
+  - commands: ['wm-reload-config']
+    bindings: ['alt+shift+r', 'win+shift+r']
+
+  - commands: ['wm-redraw']
+    bindings: ['alt+shift+w', 'win+shift+w']
+
+  - commands: ['shell-exec cmd']
+    bindings: ['alt+enter', 'win+enter']
+
+  - commands: ['focus --next-active-workspace']
+    bindings: ['alt+s', 'win+s']
+  - commands: ['focus --prev-active-workspace']
+    bindings: ['alt+a', 'win+a']
+
+  - commands: ['focus --recent-workspace']
+    bindings: ['alt+d']
+
+  - commands: ['shell-exec "{FLOW_PATH}"']
+    bindings: ['win+d']
+
+  - commands: ['shell-exec explorer']
+    bindings: ['win+b']
+
+  - commands: ['focus --workspace 1']
+    bindings: ['alt+1', 'win+1']
+  - commands: ['focus --workspace 2']
+    bindings: ['alt+2', 'win+2']
+  - commands: ['focus --workspace 3']
+    bindings: ['alt+3', 'win+3']
+  - commands: ['focus --workspace 4']
+    bindings: ['alt+4', 'win+4']
+  - commands: ['focus --workspace 5']
+    bindings: ['alt+5', 'win+5']
+  - commands: ['focus --workspace 6']
+    bindings: ['alt+6', 'win+6']
+  - commands: ['focus --workspace 7']
+    bindings: ['alt+7', 'win+7']
+  - commands: ['focus --workspace 8']
+    bindings: ['alt+8', 'win+8']
+  - commands: ['focus --workspace 9']
+    bindings: ['alt+9', 'win+9']
+
+  - commands: ['move-workspace --direction left']
+    bindings: ['alt+shift+a', 'win+shift+a']
+  - commands: ['move-workspace --direction right']
+    bindings: ['alt+shift+f', 'win+shift+f']
+  - commands: ['move-workspace --direction up']
+    bindings: ['alt+shift+d', 'win+shift+d']
+  - commands: ['move-workspace --direction down']
+    bindings: ['alt+shift+s', 'win+shift+s']
+
+  - commands: ['move --workspace 1', 'focus --workspace 1']
+    bindings: ['alt+shift+1', 'win+shift+1']
+  - commands: ['move --workspace 2', 'focus --workspace 2']
+    bindings: ['alt+shift+2', 'win+shift+2']
+  - commands: ['move --workspace 3', 'focus --workspace 3']
+    bindings: ['alt+shift+3', 'win+shift+3']
+  - commands: ['move --workspace 4', 'focus --workspace 4']
+    bindings: ['alt+shift+4', 'win+shift+4']
+  - commands: ['move --workspace 5', 'focus --workspace 5']
+    bindings: ['alt+shift+5', 'win+shift+5']
+  - commands: ['move --workspace 6', 'focus --workspace 6']
+    bindings: ['alt+shift+6', 'win+shift+6']
+  - commands: ['move --workspace 7', 'focus --workspace 7']
+    bindings: ['alt+shift+7', 'win+shift+7']
+  - commands: ['move --workspace 8', 'focus --workspace 8']
+    bindings: ['alt+shift+8', 'win+shift+8']
+  - commands: ['move --workspace 9', 'focus --workspace 9']
+    bindings: ['alt+shift+9', 'win+shift+9']
